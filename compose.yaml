@@ -1,6 +1,47 @@
 ﻿services:
   infotecstest.api:
     image: infotecstest.api
+    container_name: infotecstest.api
     build:
       context: .
       dockerfile: InfotecsTest.API/Dockerfile
+    restart: always
+    depends_on:
+      - db
+    ports:
+      - "5000:8080"
+    networks:
+      - backend
+      
+  db:
+    image: postgres:latest
+    container_name: infotecstest.db
+    restart: always
+    environment:
+      POSTGRES_DB: infotecs_test
+      POSTGRES_USER: infotecs_test
+      POSTGRES_PASSWORD: infotecs_test
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql
+    networks:
+      - backend
+
+  adminer:
+    image: adminer
+    container_name: infotecstest.adminer
+    restart: always
+    ports:
+      - "8080:8080"
+    depends_on:
+      - db
+    networks:
+      - backend
+  
+volumes:
+  pgdata:
+
+networks:
+  backend:
+    driver: bridge
