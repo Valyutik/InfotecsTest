@@ -1,0 +1,6 @@
+﻿services:
+  infotecstest.api:
+    image: infotecstest.api
+    build:
+      context: .
+      dockerfile: InfotecsTest.API/Dockerfile

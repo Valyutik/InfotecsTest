@@ -1,0 +1,21 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "InfotecsTest.API", "InfotecsTest.API\InfotecsTest.API.csproj", "{35DC9817-55DB-4671-9AB3-3BB462D8AB4A}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{639D81C2-1869-4195-8AF4-223E232E7FBB}"
+	ProjectSection(SolutionItems) = preProject
+		compose.yaml = compose.yaml
+	EndProjectSection
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{35DC9817-55DB-4671-9AB3-3BB462D8AB4A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{35DC9817-55DB-4671-9AB3-3BB462D8AB4A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{35DC9817-55DB-4671-9AB3-3BB462D8AB4A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{35DC9817-55DB-4671-9AB3-3BB462D8AB4A}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal
