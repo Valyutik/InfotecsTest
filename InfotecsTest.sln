@@ -11,6 +11,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "InfotecsTest.DataAccess", "
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "InfotecsTest.Core", "InfotecsTest.Core\InfotecsTest.Core.csproj", "{A4F871B3-CE00-45A5-9293-2B1E1CAD264E}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "InfotecsTest.Application", "InfotecsTest.Application\InfotecsTest.Application.csproj", "{CE5B90DD-1A6C-40E4-B0CD-DA3BA73A1BA8}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -29,5 +31,9 @@ Global
 		{A4F871B3-CE00-45A5-9293-2B1E1CAD264E}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{A4F871B3-CE00-45A5-9293-2B1E1CAD264E}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{A4F871B3-CE00-45A5-9293-2B1E1CAD264E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{CE5B90DD-1A6C-40E4-B0CD-DA3BA73A1BA8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{CE5B90DD-1A6C-40E4-B0CD-DA3BA73A1BA8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{CE5B90DD-1A6C-40E4-B0CD-DA3BA73A1BA8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{CE5B90DD-1A6C-40E4-B0CD-DA3BA73A1BA8}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal
