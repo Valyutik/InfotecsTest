@@ -3,26 +3,40 @@ using CsvHelper;
 using CsvHelper.Configuration;
 using InfotecsTest.Core.Abstractions;
 using InfotecsTest.Core.Model;
+using InfotecsTest.DataAccess;
 
 namespace InfotecsTest.Application.Services;
 
-public class ImportCsvService(IDataRecordsRepository dataRecordsRepository, IResultsRepository resultsRepository)
+public class ImportCsvService(IDataRecordsRepository dataRecordsRepository, IResultsRepository resultsRepository, InfotecsTestDbContext dbContext)
     : IImportCsvService
 {
     public async Task<List<string>> ImportFromCsvAsync(Stream file, string filename)
     {
-        var (validRecords, errors) = ReadAndValidateCsvAsync(file);
+        var transaction = await dbContext.Database.BeginTransactionAsync();
 
-        if (errors.Count != 0)
+        try
+        {
+            var (validRecords, errors) = ReadAndValidateCsvAsync(file);
+
+            if (errors.Count != 0)
+                return errors;
+
+            await SaveDataRecordsAsync(validRecords);
+
+            var resultMetrics = CalculateResultMetrics(validRecords);
+
+            await SaveOrUpdateResultAsync(filename, resultMetrics);
+
+            await transaction.CommitAsync();
+
             return errors;
-
-        await SaveDataRecordsAsync(validRecords);
-
-        var resultMetrics = CalculateResultMetrics(validRecords);
-
-        await SaveOrUpdateResultAsync(filename, resultMetrics);
-
-        return errors;
+        }
+        catch (Exception e)
+        {
+            await transaction.RollbackAsync();
+ 
+            throw new Exception($"Error during import: {e.Message}", e);
+        }
     }
 
     private (List<DataRecord> validRecords, List<string> errors) ReadAndValidateCsvAsync(Stream file)

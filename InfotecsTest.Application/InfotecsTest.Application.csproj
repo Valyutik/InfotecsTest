@@ -8,6 +8,7 @@
 
     <ItemGroup>
       <ProjectReference Include="..\InfotecsTest.Core\InfotecsTest.Core.csproj" />
+      <ProjectReference Include="..\InfotecsTest.DataAccess\InfotecsTest.DataAccess.csproj" />
     </ItemGroup>
 
     <ItemGroup>
