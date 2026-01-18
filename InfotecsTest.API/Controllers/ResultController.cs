@@ -40,6 +40,21 @@ public class ResultController([FromServices] IResultService resultService) : Con
             result.AverageValue, result.MedianValue, result.MaxValue, result.MinValue));
     }
     
+    [HttpGet("{filename}/last-ten")]
+    public async Task<ActionResult<List<ResultResponse>>> GetLastTenResults(string filename)
+    {
+        var results = await resultService.GetLastTenByFilenameAsync(filename);
+    
+        if (results.Count == 0)
+            return NotFound($"No results found for filename '{filename}'");
+
+        var response = results.Select(result =>
+            new ResultResponse(result.Filename, result.DeltaTimeSeconds, result.StartDate, result.AverageExecutionTime,
+                result.AverageValue, result.MedianValue, result.MaxValue, result.MinValue)).ToList();
+    
+        return Ok(response);
+    }
+    
     [HttpPost]
     public async Task<ActionResult<string>> CreateResult([FromBody] ResultRequest request)
     {

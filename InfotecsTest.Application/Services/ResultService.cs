@@ -20,6 +20,11 @@ public class ResultService(IResultsRepository resultsRepository) : IResultServic
     {
         return await resultsRepository.GetFilteredAsync(filter);
     }
+    
+    public async Task<List<Result>> GetLastTenByFilenameAsync(string filename)
+    {
+        return await resultsRepository.GetLastTenByFilenameAsync(filename);
+    }
 
     public async Task<string> CreateResultAsync(Result result)
     {

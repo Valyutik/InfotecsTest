@@ -7,7 +7,8 @@ public interface IResultsRepository
 {
     Task<List<Result>> GetAllAsync();
     Task<Result?> GetByFilenameAsync(string filename);
-    Task<List<Result>> GetFilteredAsync(ResultFilterDto filter);    
+    Task<List<Result>> GetFilteredAsync(ResultFilterDto filter);
+    Task<List<Result>> GetLastTenByFilenameAsync(string filename);
     Task<string> CreateAsync(Result result);
 
     Task<string> UpdateAsync(string filename, double deltaTimeSeconds, DateTime startDate,

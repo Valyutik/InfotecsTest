@@ -98,6 +98,29 @@ public class ResultsRepository(InfotecsTestDbContext dbContext) : IResultsReposi
 
         return resultModels;
     }
+    
+    public async Task<List<Result>> GetLastTenByFilenameAsync(string filename)
+    {
+        var results = await dbContext.Results
+            .AsNoTracking()
+            .Where(x => x.Filename == filename)
+            .OrderByDescending(x => x.StartDate)
+            .Take(10)
+            .ToListAsync();
+
+        var resultModels = results.Select(entity => Result.Create(
+            entity.Filename,
+            entity.DeltaTimeSeconds,
+            entity.StartDate,
+            entity.AverageExecutionTime,
+            entity.AverageValue,
+            entity.MedianValue,
+            entity.MaxValue,
+            entity.MinValue
+        ).Item1).ToList();
+
+        return resultModels;
+    }
 
     public async Task<string> CreateAsync(Result result)
     {
