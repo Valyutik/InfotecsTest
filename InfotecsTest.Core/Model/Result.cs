@@ -31,22 +31,22 @@ public class Result
 
     public double MinValue { get; }
 
-    public static (Result, string) Create(string filename, double deltaTimeSeconds, DateTime startDate,
+    public static (Result?, string) Create(string filename, double deltaTimeSeconds, DateTime startDate,
         double averageExecutionTime, double averageValue, double medianValue, double maxValue, double minValue)
     {
         var error = string.Empty;
 
         if (string.IsNullOrWhiteSpace(filename))
-            error = "Filename cannot be null or empty";
+            return (null, "Filename cannot be null or empty");
 
         if (deltaTimeSeconds <= 0)
-            error = "DeltaTimeSeconds must be greater than 0";
+            return (null, "DeltaTimeSeconds must be greater than 0");
 
         if (averageExecutionTime < 0)
-            error = "AverageExecutionTime cannot be negative";
+            return (null, "AverageExecutionTime cannot be negative");
 
         if (maxValue < minValue)
-            error = "MaxValue cannot be less than MinValue";
+            return (null, "MaxValue cannot be less than MinValue");
 
         return (new Result(filename, deltaTimeSeconds, startDate, averageExecutionTime, averageValue, medianValue, maxValue, minValue),
             error);

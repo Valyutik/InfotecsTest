@@ -8,7 +8,7 @@ namespace InfotecsTest.DataAccess.Repositories;
 
 public class ResultsRepository(InfotecsTestDbContext dbContext) : IResultsRepository
 {
-    public async Task<List<Result>> GetAllAsync()
+    public async Task<List<Result?>> GetAllAsync()
     {
         var results = await dbContext.Results.AsNoTracking().ToListAsync();
 
@@ -47,7 +47,7 @@ public class ResultsRepository(InfotecsTestDbContext dbContext) : IResultsReposi
         ).Item1;
     }
     
-    public async Task<List<Result>> GetFilteredAsync(ResultFilterDto filter)
+    public async Task<List<Result?>> GetFilteredAsync(ResultFilterDto filter)
     {
         var query = dbContext.Results.AsNoTracking().AsQueryable();
 
@@ -99,7 +99,7 @@ public class ResultsRepository(InfotecsTestDbContext dbContext) : IResultsReposi
         return resultModels;
     }
     
-    public async Task<List<Result>> GetLastTenByFilenameAsync(string filename)
+    public async Task<List<Result?>> GetLastTenByFilenameAsync(string filename)
     {
         var results = await dbContext.Results
             .AsNoTracking()

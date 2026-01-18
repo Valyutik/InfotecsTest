@@ -6,7 +6,7 @@ namespace InfotecsTest.Application.Services;
 
 public class ResultService(IResultsRepository resultsRepository) : IResultService
 {
-    public async Task<List<Result>> GetAllResultsAsync()
+    public async Task<List<Result?>> GetAllResultsAsync()
     {
         return await resultsRepository.GetAllAsync();
     }
@@ -16,12 +16,12 @@ public class ResultService(IResultsRepository resultsRepository) : IResultServic
         return await resultsRepository.GetByFilenameAsync(filename);
     }
 
-    public async Task<List<Result>> GetFilteredResultsAsync(ResultFilterDto filter)
+    public async Task<List<Result?>> GetFilteredResultsAsync(ResultFilterDto filter)
     {
         return await resultsRepository.GetFilteredAsync(filter);
     }
     
-    public async Task<List<Result>> GetLastTenByFilenameAsync(string filename)
+    public async Task<List<Result?>> GetLastTenByFilenameAsync(string filename)
     {
         return await resultsRepository.GetLastTenByFilenameAsync(filename);
     }

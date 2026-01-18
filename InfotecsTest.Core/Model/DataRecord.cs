@@ -15,7 +15,7 @@ public class DataRecord
 
     public double Value { get; }
 
-    public static (DataRecord, string) Create(DateTime date, int executionTime, double value)
+    public static (DataRecord?, string) Create(DateTime date, int executionTime, double value)
     {
         var error = string.Empty;
 
@@ -23,24 +23,16 @@ public class DataRecord
         var maxDate = DateTime.UtcNow;
 
         if (date < minDate)
-        {
-            error = $"The date cannot be earlier than {minDate:dd.MM.yyyy}";
-        }
+            return (null, $"The date cannot be earlier than {minDate:dd.MM.yyyy}");
 
         if (date > maxDate)
-        {
-            error = "The date cannot be later than the current date.";
-        }
+            return (null, "The date cannot be later than the current date.");
 
         if (executionTime < 0)
-        {
-            error = "The execution time cannot be less than 0.";
-        }
+            return (null, "The execution time cannot be less than 0.");
 
         if (value < 0)
-        {
-            error = "The value of the indicator cannot be less than 0.";
-        }
+            return (null, "The value of the indicator cannot be less than 0.");
 
         var entity = new DataRecord(date, executionTime, value);
         return (entity, error);

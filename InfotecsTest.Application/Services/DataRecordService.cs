@@ -5,7 +5,7 @@ namespace InfotecsTest.Application.Services;
 
 public class DataRecordService(IDataRecordsRepository dataRecordsRepository) : IDataRecordService
 {
-    public async Task<List<DataRecord>> GetAllDataRecordsAsync()
+    public async Task<List<DataRecord?>> GetAllDataRecordsAsync()
     {
         return await dataRecordsRepository.GetAllAsync();
     }

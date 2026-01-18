@@ -23,8 +23,13 @@ public class ResultController([FromServices] IResultService resultService) : Con
             request.AverageExecutionTimeTo));
         
         var response = results.Select(result =>
-            new ResultResponse(result.Filename, result.DeltaTimeSeconds, result.StartDate, result.AverageExecutionTime,
-                result.AverageValue, result.MedianValue, result.MaxValue, result.MinValue)).ToList();
+        {
+            if (result != null)
+                return new ResultResponse(result.Filename, result.DeltaTimeSeconds, result.StartDate,
+                    result.AverageExecutionTime,
+                    result.AverageValue, result.MedianValue, result.MaxValue, result.MinValue);
+            return null;
+        }).ToList();
         return Ok(response);  
     }
     
@@ -49,8 +54,13 @@ public class ResultController([FromServices] IResultService resultService) : Con
             return NotFound($"No results found for filename '{filename}'");
 
         var response = results.Select(result =>
-            new ResultResponse(result.Filename, result.DeltaTimeSeconds, result.StartDate, result.AverageExecutionTime,
-                result.AverageValue, result.MedianValue, result.MaxValue, result.MinValue)).ToList();
+        {
+            if (result != null)
+                return new ResultResponse(result.Filename, result.DeltaTimeSeconds, result.StartDate,
+                    result.AverageExecutionTime,
+                    result.AverageValue, result.MedianValue, result.MaxValue, result.MinValue);
+            return null;
+        }).ToList();
     
         return Ok(response);
     }
@@ -62,7 +72,7 @@ public class ResultController([FromServices] IResultService resultService) : Con
             request.AverageExecutionTime, request.AverageValue, request.MedianValue, request.MaxValue,
             request.MinValue);
 
-        if (string.IsNullOrEmpty(error))
+        if (string.IsNullOrEmpty(error) && result != null)
         {
             var filename = await resultService.CreateResultAsync(result);
             return Ok(filename);
@@ -82,7 +92,7 @@ public class ResultController([FromServices] IResultService resultService) : Con
             request.AverageExecutionTime, request.AverageValue, request.MedianValue, request.MaxValue,
             request.MinValue);
 
-        if (string.IsNullOrEmpty(error))
+        if (string.IsNullOrEmpty(error) && result != null)
         {
             var filenameUpdated = await resultService.UpdateResultAsync(filename, result);
             return Ok(filenameUpdated);

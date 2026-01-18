@@ -14,7 +14,9 @@ public class DataRecordController([FromServices] IDataRecordService dataRecordSe
     {
         var records = await dataRecordService.GetAllDataRecordsAsync();
         var response = records.Select(dataRecord =>
-            new DataRecordResponse(dataRecord.Date, dataRecord.ExecutionTime, dataRecord.Value)).ToList();
+            dataRecord != null
+                ? new DataRecordResponse(dataRecord.Date, dataRecord.ExecutionTime, dataRecord.Value)
+                : null).ToList();
         return Ok(response);
     }
 
@@ -23,7 +25,7 @@ public class DataRecordController([FromServices] IDataRecordService dataRecordSe
     {
         var (dataRecord, error) = DataRecord.Create(request.Date, request.ExecutionTime, request.Value);
 
-        if (string.IsNullOrEmpty(error))
+        if (string.IsNullOrEmpty(error) && dataRecord != null)
         {
             var createdDate = await dataRecordService.CreateDataRecordAsync(dataRecord);
             return Ok(createdDate);

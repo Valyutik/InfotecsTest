@@ -73,7 +73,8 @@ public class ImportCsvService(IDataRecordsRepository dataRecordsRepository, IRes
 
             if (string.IsNullOrEmpty(error))
             {
-                validRecords.Add(record);
+                if (record != null)
+                    validRecords.Add(record);
             }
             else
             {
@@ -153,7 +154,8 @@ public class ImportCsvService(IDataRecordsRepository dataRecordsRepository, IRes
                 metrics.MaxValue,
                 metrics.MinValue);
 
-            await resultsRepository.CreateAsync(result.Item1);
+            if (result.Item1 != null)
+                await resultsRepository.CreateAsync(result.Item1);
         }
     }
 
