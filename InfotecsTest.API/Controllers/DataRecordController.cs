@@ -34,9 +34,7 @@ public class DataRecordController([FromServices] IDataRecordService dataRecordSe
     {
         var records = await dataRecordService.GetAllDataRecordsAsync();
         var response = records.Select(dataRecord =>
-            dataRecord != null
-                ? new DataRecordResponse(dataRecord.Date, dataRecord.ExecutionTime, dataRecord.Value)
-                : null).ToList();
+            new DataRecordResponse(dataRecord.Date, dataRecord.ExecutionTime, dataRecord.Value)).ToList();
         return Ok(response);
     }
 

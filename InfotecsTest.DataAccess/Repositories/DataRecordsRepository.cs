@@ -7,7 +7,7 @@ namespace InfotecsTest.DataAccess.Repositories;
 
 public class DataRecordsRepository(InfotecsTestDbContext dbContext) : IDataRecordsRepository
 {
-    public async Task<List<DataRecord?>> GetAllAsync()
+    public async Task<List<DataRecord>> GetAllAsync()
     {
         var results = await dbContext.DataRecords.AsNoTracking().ToListAsync();
 

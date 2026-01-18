@@ -56,7 +56,7 @@ public class DataRecordService(IDataRecordsRepository dataRecordsRepository) : I
         return errors;
     }
 
-    public async Task<List<DataRecord?>> GetAllDataRecordsAsync()
+    public async Task<List<DataRecord>> GetAllDataRecordsAsync()
     {
         return await dataRecordsRepository.GetAllAsync();
     }
