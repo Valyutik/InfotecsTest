@@ -2,9 +2,9 @@ namespace InfotecsTest.Core.Model;
 
 public class Result
 {
-    private Result(int id, double deltaTimeSeconds, DateTime startDate, double averageExecutionTime, double averageValue, double medianValue, double maxValue, double minValue)
+    private Result(string filename, double deltaTimeSeconds, DateTime startDate, double averageExecutionTime, double averageValue, double medianValue, double maxValue, double minValue)
     {
-        Id = id;
+        Filename = filename;
         DeltaTimeSeconds = deltaTimeSeconds;
         StartDate = startDate;
         AverageExecutionTime = averageExecutionTime;
@@ -14,7 +14,7 @@ public class Result
         MinValue = minValue;
     }
 
-    public int Id { get; }
+    public string Filename { get; }
     
     public double DeltaTimeSeconds { get; }
 
@@ -30,7 +30,7 @@ public class Result
     
     public double MinValue { get; }
     
-    public static Result Create(int id, double deltaTimeSeconds, DateTime startDate, double averageExecutionTime, double averageValue, double medianValue, double maxValue, double minValue)
+    public static Result Create(string id, double deltaTimeSeconds, DateTime startDate, double averageExecutionTime, double averageValue, double medianValue, double maxValue, double minValue)
     {
         return new Result(id, deltaTimeSeconds, startDate, averageExecutionTime, averageValue, medianValue, maxValue, minValue);
     }

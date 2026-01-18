@@ -5,12 +5,12 @@ namespace InfotecsTest.Core.Abstractions;
 public interface IResultsRepository
 {
     Task<List<Result>> GetAllAsync();
-    Task<Result?> GetByIdAsync(int id);
-    Task<int> CreateAsync(Result result);
+    Task<Result?> GetByIdAsync(string filename);
+    Task<string> CreateAsync(Result result);
 
-    Task<int> UpdateAsync(int id, double deltaTimeSeconds, DateTime startDate,
+    Task<string> UpdateAsync(string filename, double deltaTimeSeconds, DateTime startDate,
         double averageExecutionTime, double averageValue, double medianValue,
         double maxValue, double minValue);
 
-    Task<int> DeleteAsync(int id);
+    Task<string> DeleteAsync(string filename);
 }

@@ -2,7 +2,7 @@ namespace InfotecsTest.DataAccess.Entity;
 
 public class ResultEntity
 {
-    public int Id { get; init; }
+    public string Filename { get; init; } = string.Empty;
     
     public double DeltaTimeSeconds { get; init; }
 

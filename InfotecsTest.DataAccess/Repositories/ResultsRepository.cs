@@ -12,7 +12,7 @@ public class ResultsRepository(InfotecsTestDbContext dbContext) : IResultsReposi
         var results = await dbContext.Results.AsNoTracking().ToListAsync();
 
         var resultModels = results.Select(entity => Result.Create(
-            entity.Id,
+            entity.Filename,
             entity.DeltaTimeSeconds,
             entity.StartDate,
             entity.AverageExecutionTime,
@@ -25,17 +25,17 @@ public class ResultsRepository(InfotecsTestDbContext dbContext) : IResultsReposi
         return resultModels;
     }
 
-    public async Task<Result?> GetByIdAsync(int id)
+    public async Task<Result?> GetByIdAsync(string filename)
     {
         var entity = await dbContext.Results
             .AsNoTracking()
-            .FirstOrDefaultAsync(x => x.Id == id);
+            .FirstOrDefaultAsync(x => x.Filename == filename);
 
         if (entity == null)
             return null;
 
         return Result.Create(
-            entity.Id,
+            entity.Filename,
             entity.DeltaTimeSeconds,
             entity.StartDate,
             entity.AverageExecutionTime,
@@ -46,10 +46,11 @@ public class ResultsRepository(InfotecsTestDbContext dbContext) : IResultsReposi
         );
     }
 
-    public async Task<int> CreateAsync(Result result)
+    public async Task<string> CreateAsync(Result result)
     {
         var entity = new ResultEntity
         {
+            Filename = result.Filename,
             DeltaTimeSeconds = result.DeltaTimeSeconds,
             StartDate = result.StartDate,
             AverageExecutionTime = result.AverageExecutionTime,
@@ -61,14 +62,14 @@ public class ResultsRepository(InfotecsTestDbContext dbContext) : IResultsReposi
 
         await dbContext.Results.AddAsync(entity);
         await dbContext.SaveChangesAsync();
-        return entity.Id;
+        return entity.Filename;
     }
 
-    public async Task<int> UpdateAsync(int id, double deltaTimeSeconds, DateTime startDate,
+    public async Task<string> UpdateAsync(string filename, double deltaTimeSeconds, DateTime startDate,
         double averageExecutionTime, double averageValue, double medianValue,
         double maxValue, double minValue)
     {
-        await dbContext.Results.Where(x => x.Id == id).ExecuteUpdateAsync(builder => builder
+        await dbContext.Results.Where(x => x.Filename == filename).ExecuteUpdateAsync(builder => builder
             .SetProperty(entity => entity.DeltaTimeSeconds, deltaTimeSeconds)
             .SetProperty(entity => entity.StartDate, startDate)
             .SetProperty(entity => entity.AverageExecutionTime, averageExecutionTime)
@@ -77,12 +78,12 @@ public class ResultsRepository(InfotecsTestDbContext dbContext) : IResultsReposi
             .SetProperty(entity => entity.MaxValue, maxValue)
             .SetProperty(entity => entity.MinValue, minValue));
 
-        return id;
+        return filename;
     }
 
-    public async Task<int> DeleteAsync(int id)
+    public async Task<string> DeleteAsync(string filename)
     {
-        await dbContext.Results.Where(x => x.Id == id).ExecuteDeleteAsync();
-        return id;
+        await dbContext.Results.Where(x => x.Filename == filename).ExecuteDeleteAsync();
+        return filename;
     }
 }

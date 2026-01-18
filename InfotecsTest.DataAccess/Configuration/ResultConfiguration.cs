@@ -10,7 +10,9 @@ public class ResultConfiguration : IEntityTypeConfiguration<ResultEntity>
     {
         builder.ToTable("Results");
         
-        builder.HasKey(x => x.Id);
+        builder.HasKey(x => x.Filename);
+        
+        builder.Property(x => x.Filename).HasMaxLength(255);
 
         builder.Property(x => x.DeltaTimeSeconds)
             .IsRequired();
@@ -25,6 +27,12 @@ public class ResultConfiguration : IEntityTypeConfiguration<ResultEntity>
             .IsRequired();
 
         builder.Property(x => x.MedianValue)
+            .IsRequired();
+
+        builder.Property(x => x.MaxValue)
+            .IsRequired();
+
+        builder.Property(x => x.MinValue)
             .IsRequired();
     }
 }
