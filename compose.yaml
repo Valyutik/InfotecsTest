@@ -6,6 +6,8 @@
       context: .
       dockerfile: InfotecsTest.API/Dockerfile
     restart: always
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
     depends_on:
       - db
     ports:
