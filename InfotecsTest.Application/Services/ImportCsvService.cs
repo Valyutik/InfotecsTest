@@ -6,11 +6,30 @@ using InfotecsTest.Core.Model;
 
 namespace InfotecsTest.Application.Services;
 
-public class ImportCsvService(IDataRecordsRepository dataRecordsRepository, IResultsRepository resultsRepository) : IImportCsvService
+public class ImportCsvService(IDataRecordsRepository dataRecordsRepository, IResultsRepository resultsRepository)
+    : IImportCsvService
 {
-    public async Task<List<string>> ImportFromCsvAsync(Stream file)
+    public async Task<List<string>> ImportFromCsvAsync(Stream file, string filename)
+    {
+        var (validRecords, errors) = ReadAndValidateCsvAsync(file);
+
+        if (errors.Count != 0)
+            return errors;
+
+        await SaveDataRecordsAsync(validRecords);
+
+        var resultMetrics = CalculateResultMetrics(validRecords);
+
+        await SaveOrUpdateResultAsync(filename, resultMetrics);
+
+        return errors;
+    }
+
+    private (List<DataRecord> validRecords, List<string> errors) ReadAndValidateCsvAsync(Stream file)
     {
         var errors = new List<string>();
+        var validRecords = new List<DataRecord>();
+
         using var reader = new StreamReader(file);
         var config = new CsvConfiguration(CultureInfo.InvariantCulture)
         {
@@ -20,19 +39,22 @@ public class ImportCsvService(IDataRecordsRepository dataRecordsRepository, IRes
         using var csv = new CsvReader(reader, config);
 
         var records = csv.GetRecords<DataRecordDto>().ToList();
-        
+
         switch (records.Count)
         {
             case 0:
-                return ["No records found in CSV file."];
+                errors.Add("No records found in CSV file.");
+                return (validRecords, errors);
             case > 1000:
-                return ["Too many records in CSV file."];
+                errors.Add("Too many records in CSV file.");
+                return (validRecords, errors);
         }
 
-        var validRecords = new List<DataRecord>();
         foreach (var dataRecord in records)
         {
-            var (record, error) = DataRecord.Create(dataRecord.Date.ToUniversalTime(), dataRecord.ExecutionTime,
+            var (record, error) = DataRecord.Create(
+                dataRecord.Date.ToUniversalTime(),
+                dataRecord.ExecutionTime,
                 dataRecord.Value);
 
             if (string.IsNullOrEmpty(error))
@@ -45,14 +67,88 @@ public class ImportCsvService(IDataRecordsRepository dataRecordsRepository, IRes
             }
         }
 
-        if (errors.Count != 0)
-            return errors;
+        return (validRecords, errors);
+    }
 
-        foreach (var record in validRecords)
+    private async Task SaveDataRecordsAsync(List<DataRecord> records)
+    {
+        foreach (var record in records)
         {
             await dataRecordsRepository.CreateAsync(record);
         }
-        
-        return errors;
     }
+
+    private ResultMetrics CalculateResultMetrics(List<DataRecord> records)
+    {
+        var dates = records.Select(r => r.Date).ToList();
+        var executionTimes = records.Select(r => r.ExecutionTime).ToList();
+        var values = records.Select(r => r.Value).ToList();
+
+        var minDate = dates.Min();
+        var maxDate = dates.Max();
+
+        var metrics = new ResultMetrics(
+            DeltaTimeSeconds: (maxDate - minDate).TotalSeconds,
+            StartDate: minDate,
+            AverageExecutionTime: executionTimes.Average(),
+            AverageValue: values.Average(),
+            MedianValue: CalculateMedian(values),
+            MaxValue: values.Max(),
+            MinValue: values.Min());
+        return metrics;
+    }
+
+    private static double CalculateMedian(List<double> values)
+    {
+        var sortedValues = values.OrderBy(x => x).ToList();
+        var count = sortedValues.Count;
+
+        if (count % 2 == 0)
+        {
+            return (sortedValues[count / 2 - 1] + sortedValues[count / 2]) / 2.0;
+        }
+
+        return sortedValues[count / 2];
+    }
+
+    private async Task SaveOrUpdateResultAsync(string filename, ResultMetrics metrics)
+    {
+        var existingResult = await resultsRepository.GetByIdAsync(filename);
+
+        if (existingResult != null)
+        {
+            await resultsRepository.UpdateAsync(
+                filename,
+                metrics.DeltaTimeSeconds,
+                metrics.StartDate,
+                metrics.AverageExecutionTime,
+                metrics.AverageValue,
+                metrics.MedianValue,
+                metrics.MaxValue,
+                metrics.MinValue);
+        }
+        else
+        {
+            var result = Result.Create(
+                filename,
+                metrics.DeltaTimeSeconds,
+                metrics.StartDate,
+                metrics.AverageExecutionTime,
+                metrics.AverageValue,
+                metrics.MedianValue,
+                metrics.MaxValue,
+                metrics.MinValue);
+
+            await resultsRepository.CreateAsync(result);
+        }
+    }
+
+    private record ResultMetrics(
+        double DeltaTimeSeconds,
+        DateTime StartDate,
+        double AverageExecutionTime,
+        double AverageValue,
+        double MedianValue,
+        double MaxValue,
+        double MinValue);
 }

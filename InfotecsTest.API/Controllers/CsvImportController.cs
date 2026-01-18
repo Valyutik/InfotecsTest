@@ -17,7 +17,7 @@ public class CsvImportController([FromServices] IImportCsvService importCsvServi
             return BadRequest("Invalid file type. Only CSV files are allowed.");
 
         await using var stream = file.OpenReadStream();
-        var errors = await importCsvService.ImportFromCsvAsync(stream);
+        var errors = await importCsvService.ImportFromCsvAsync(stream, file.FileName);
 
         if (errors.Count != 0)
         {
