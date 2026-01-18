@@ -2,9 +2,9 @@ namespace InfotecsTest.DataAccess.Entity;
 
 public class DataRecordEntity
 {
-    public DateTime Date { get; set; }
+    public DateTime Date { get; init; }
 
-    public int ExecutionTime { get; set; }
+    public int ExecutionTime { get; init; }
 
-    public double Value { get; set; }
+    public double Value { get; init; }
 }
