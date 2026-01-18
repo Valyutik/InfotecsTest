@@ -8,6 +8,8 @@ public class DataRecordConfiguration : IEntityTypeConfiguration<DataRecordEntity
 {
     public void Configure(EntityTypeBuilder<DataRecordEntity> builder)
     {
+        builder.ToTable("Values");
+        
         builder.HasKey(x => x.Date);
 
         builder.Property(x => x.ExecutionTime)
