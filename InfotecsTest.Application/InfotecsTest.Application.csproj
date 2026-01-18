@@ -10,4 +10,8 @@
       <ProjectReference Include="..\InfotecsTest.Core\InfotecsTest.Core.csproj" />
     </ItemGroup>
 
+    <ItemGroup>
+      <PackageReference Include="CsvHelper" Version="33.1.0" />
+    </ItemGroup>
+
 </Project>
