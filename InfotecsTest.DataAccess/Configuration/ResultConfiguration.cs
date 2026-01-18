@@ -10,9 +10,10 @@ public class ResultConfiguration : IEntityTypeConfiguration<ResultEntity>
     {
         builder.ToTable("Results");
         
-        builder.HasKey(x => x.Filename);
+        builder.HasKey(x => x.Id);
         
         builder.Property(x => x.Filename).HasMaxLength(255);
+        builder.HasIndex(x => x.Filename);
 
         builder.Property(x => x.DeltaTimeSeconds)
             .IsRequired();

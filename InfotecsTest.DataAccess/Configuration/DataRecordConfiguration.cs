@@ -10,8 +10,11 @@ public class DataRecordConfiguration : IEntityTypeConfiguration<DataRecordEntity
     {
         builder.ToTable("Values");
         
-        builder.HasKey(x => x.Date);
-
+        builder.HasKey(x => x.Id);
+        
+        builder.Property(x => x.Date)
+            .IsRequired();
+        
         builder.Property(x => x.ExecutionTime)
             .IsRequired();
 

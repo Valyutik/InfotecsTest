@@ -24,6 +24,12 @@ namespace InfotecsTest.DataAccess.Migrations
 
             modelBuilder.Entity("InfotecsTest.DataAccess.Entity.DataRecordEntity", b =>
                 {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
                     b.Property<DateTime>("Date")
                         .HasColumnType("timestamp with time zone");
 
@@ -33,16 +39,18 @@ namespace InfotecsTest.DataAccess.Migrations
                     b.Property<double>("Value")
                         .HasColumnType("double precision");
 
-                    b.HasKey("Date");
+                    b.HasKey("Id");
 
                     b.ToTable("Values", (string)null);
                 });
 
             modelBuilder.Entity("InfotecsTest.DataAccess.Entity.ResultEntity", b =>
                 {
-                    b.Property<string>("Filename")
-                        .HasMaxLength(255)
-                        .HasColumnType("character varying(255)");
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
                     b.Property<double>("AverageExecutionTime")
                         .HasColumnType("double precision");
@@ -52,6 +60,11 @@ namespace InfotecsTest.DataAccess.Migrations
 
                     b.Property<double>("DeltaTimeSeconds")
                         .HasColumnType("double precision");
+
+                    b.Property<string>("Filename")
+                        .IsRequired()
+                        .HasMaxLength(255)
+                        .HasColumnType("character varying(255)");
 
                     b.Property<double>("MaxValue")
                         .HasColumnType("double precision");
@@ -65,7 +78,9 @@ namespace InfotecsTest.DataAccess.Migrations
                     b.Property<DateTime>("StartDate")
                         .HasColumnType("timestamp with time zone");
 
-                    b.HasKey("Filename");
+                    b.HasKey("Id");
+
+                    b.HasIndex("Filename");
 
                     b.ToTable("Results", (string)null);
                 });
