@@ -9,7 +9,27 @@ namespace InfotecsTest.API.Controllers;
 [Route("[controller]")]
 public class DataRecordController([FromServices] IDataRecordService dataRecordService) : ControllerBase
 {
-    [HttpGet]
+    [HttpPost("upload-csv")]
+    public async Task<ActionResult> UploadCsv(IFormFile? file)
+    {
+        if (file == null || file.Length == 0)
+            return BadRequest("No file uploaded.");
+        
+        if (file.ContentType != "text/csv")
+            return BadRequest("Invalid file type. Only CSV files are allowed.");
+
+        await using var stream = file.OpenReadStream();
+        var errors = await dataRecordService.ImportFromCsvAsync(stream);
+
+        if (errors.Count != 0)
+        {
+            return BadRequest(new { errors });
+        }
+        
+        return Ok(new { message = "CSV file uploaded successfully." });
+    }
+    
+   [HttpGet]
     public async Task<ActionResult<List<DataRecordResponse>>> GetAllDataRecords()
     {
         var records = await dataRecordService.GetAllDataRecordsAsync();
