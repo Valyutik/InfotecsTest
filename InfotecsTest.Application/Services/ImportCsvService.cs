@@ -45,7 +45,7 @@ public class ImportCsvService(IDataRecordsRepository dataRecordsRepository, IRes
             case 0:
                 errors.Add("No records found in CSV file.");
                 return (validRecords, errors);
-            case > 1000:
+            case > 10000:
                 errors.Add("Too many records in CSV file.");
                 return (validRecords, errors);
         }
