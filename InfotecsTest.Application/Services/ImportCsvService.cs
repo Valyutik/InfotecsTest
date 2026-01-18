@@ -48,7 +48,12 @@ public class ImportCsvService(IDataRecordsRepository dataRecordsRepository, IRes
         var config = new CsvConfiguration(CultureInfo.InvariantCulture)
         {
             Delimiter = ";",
-            HasHeaderRecord = true
+            HasHeaderRecord = true,
+            MissingFieldFound = null,
+            BadDataFound = context =>
+            {
+                errors.Add($"Invalid data at row {context.Field}: {context.RawRecord}");
+            }
         };
         using var csv = new CsvReader(reader, config);
 
