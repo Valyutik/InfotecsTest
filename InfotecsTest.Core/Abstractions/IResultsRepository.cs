@@ -1,3 +1,4 @@
+using InfotecsTest.Core.DTO;
 using InfotecsTest.Core.Model;
 
 namespace InfotecsTest.Core.Abstractions;
@@ -5,7 +6,8 @@ namespace InfotecsTest.Core.Abstractions;
 public interface IResultsRepository
 {
     Task<List<Result>> GetAllAsync();
-    Task<Result?> GetByIdAsync(string filename);
+    Task<Result?> GetByFilenameAsync(string filename);
+    Task<List<Result>> GetFilteredAsync(ResultFilterDto filter);    
     Task<string> CreateAsync(Result result);
 
     Task<string> UpdateAsync(string filename, double deltaTimeSeconds, DateTime startDate,

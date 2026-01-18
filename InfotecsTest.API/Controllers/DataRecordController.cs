@@ -9,7 +9,7 @@ namespace InfotecsTest.API.Controllers;
 [Route("[controller]")]
 public class DataRecordController([FromServices] IDataRecordService dataRecordService) : ControllerBase
 {
-   [HttpGet]
+    [HttpGet]
     public async Task<ActionResult<List<DataRecordResponse>>> GetAllDataRecords()
     {
         var records = await dataRecordService.GetAllDataRecordsAsync();

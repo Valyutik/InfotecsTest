@@ -21,6 +21,9 @@ builder.Services.AddScoped<IDataRecordsRepository, DataRecordsRepository>();
 builder.Services.AddScoped<IImportCsvService, ImportCsvService>();
 builder.Services.AddScoped<IResultsRepository, ResultsRepository>();
 
+builder.Services.AddScoped<IResultService, ResultService>();
+builder.Services.AddScoped<IResultsRepository, ResultsRepository>();
+
 var app = builder.Build();
 
 if (app.Environment.IsDevelopment())

@@ -113,7 +113,7 @@ public class ImportCsvService(IDataRecordsRepository dataRecordsRepository, IRes
 
     private async Task SaveOrUpdateResultAsync(string filename, ResultMetrics metrics)
     {
-        var existingResult = await resultsRepository.GetByIdAsync(filename);
+        var existingResult = await resultsRepository.GetByFilenameAsync(filename);
 
         if (existingResult != null)
         {
@@ -139,7 +139,7 @@ public class ImportCsvService(IDataRecordsRepository dataRecordsRepository, IRes
                 metrics.MaxValue,
                 metrics.MinValue);
 
-            await resultsRepository.CreateAsync(result);
+            await resultsRepository.CreateAsync(result.Item1);
         }
     }
 

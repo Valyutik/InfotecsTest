@@ -1,4 +1,5 @@
 using InfotecsTest.Core.Abstractions;
+using InfotecsTest.Core.DTO;
 using InfotecsTest.Core.Model;
 using InfotecsTest.DataAccess.Entity;
 using Microsoft.EntityFrameworkCore;
@@ -20,12 +21,12 @@ public class ResultsRepository(InfotecsTestDbContext dbContext) : IResultsReposi
             entity.MedianValue,
             entity.MaxValue,
             entity.MinValue
-        )).ToList();
+        ).Item1).ToList();
 
         return resultModels;
     }
 
-    public async Task<Result?> GetByIdAsync(string filename)
+    public async Task<Result?> GetByFilenameAsync(string filename)
     {
         var entity = await dbContext.Results
             .AsNoTracking()
@@ -43,7 +44,59 @@ public class ResultsRepository(InfotecsTestDbContext dbContext) : IResultsReposi
             entity.MedianValue,
             entity.MaxValue,
             entity.MinValue
-        );
+        ).Item1;
+    }
+    
+    public async Task<List<Result>> GetFilteredAsync(ResultFilterDto filter)
+    {
+        var query = dbContext.Results.AsNoTracking().AsQueryable();
+
+        if (!string.IsNullOrWhiteSpace(filter.Filename))
+        {
+            query = query.Where(x => x.Filename.Contains(filter.Filename));
+        }
+
+        if (filter.StartDateFrom.HasValue)
+        {
+            query = query.Where(x => x.StartDate >= filter.StartDateFrom.Value);
+        }
+        if (filter.StartDateTo.HasValue)
+        {
+            query = query.Where(x => x.StartDate <= filter.StartDateTo.Value);
+        }
+
+        if (filter.AverageValueFrom.HasValue)
+        {
+            query = query.Where(x => x.AverageValue >= filter.AverageValueFrom.Value);
+        }
+        if (filter.AverageValueTo.HasValue)
+        {
+            query = query.Where(x => x.AverageValue <= filter.AverageValueTo.Value);
+        }
+
+        if (filter.AverageExecutionTimeFrom.HasValue)
+        {
+            query = query.Where(x => x.AverageExecutionTime >= filter.AverageExecutionTimeFrom.Value);
+        }
+        if (filter.AverageExecutionTimeTo.HasValue)
+        {
+            query = query.Where(x => x.AverageExecutionTime <= filter.AverageExecutionTimeTo.Value);
+        }
+
+        var results = await query.ToListAsync();
+
+        var resultModels = results.Select(entity => Result.Create(
+            entity.Filename,
+            entity.DeltaTimeSeconds,
+            entity.StartDate,
+            entity.AverageExecutionTime,
+            entity.AverageValue,
+            entity.MedianValue,
+            entity.MaxValue,
+            entity.MinValue
+        ).Item1).ToList();
+
+        return resultModels;
     }
 
     public async Task<string> CreateAsync(Result result)
