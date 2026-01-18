@@ -18,6 +18,9 @@ builder.Services.AddDbContext<InfotecsTestDbContext>(options =>
 builder.Services.AddScoped<IDataRecordService, DataRecordService>();
 builder.Services.AddScoped<IDataRecordsRepository, DataRecordsRepository>();
 
+builder.Services.AddScoped<IImportCsvService, ImportCsvService>();
+builder.Services.AddScoped<IResultsRepository, ResultsRepository>();
+
 var app = builder.Build();
 
 if (app.Environment.IsDevelopment())
