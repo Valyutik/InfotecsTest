@@ -19,6 +19,7 @@
     </ItemGroup>
 
     <ItemGroup>
+      <ProjectReference Include="..\InfotecsTest.Application\InfotecsTest.Application.csproj" />
       <ProjectReference Include="..\InfotecsTest.DataAccess\InfotecsTest.DataAccess.csproj" />
     </ItemGroup>
 
