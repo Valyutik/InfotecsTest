@@ -37,6 +37,40 @@ namespace InfotecsTest.DataAccess.Migrations
 
                     b.ToTable("Values", (string)null);
                 });
+
+            modelBuilder.Entity("InfotecsTest.DataAccess.Entity.ResultEntity", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<double>("AverageExecutionTime")
+                        .HasColumnType("double precision");
+
+                    b.Property<double>("AverageValue")
+                        .HasColumnType("double precision");
+
+                    b.Property<double>("DeltaTimeSeconds")
+                        .HasColumnType("double precision");
+
+                    b.Property<double>("MaxValue")
+                        .HasColumnType("double precision");
+
+                    b.Property<double>("MedianValue")
+                        .HasColumnType("double precision");
+
+                    b.Property<double>("MinValue")
+                        .HasColumnType("double precision");
+
+                    b.Property<DateTime>("StartDate")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Results", (string)null);
+                });
 #pragma warning restore 612, 618
         }
     }
