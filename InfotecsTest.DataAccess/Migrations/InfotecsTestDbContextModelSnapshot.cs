@@ -40,11 +40,9 @@ namespace InfotecsTest.DataAccess.Migrations
 
             modelBuilder.Entity("InfotecsTest.DataAccess.Entity.ResultEntity", b =>
                 {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("integer");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+                    b.Property<string>("Filename")
+                        .HasMaxLength(255)
+                        .HasColumnType("character varying(255)");
 
                     b.Property<double>("AverageExecutionTime")
                         .HasColumnType("double precision");
@@ -67,7 +65,7 @@ namespace InfotecsTest.DataAccess.Migrations
                     b.Property<DateTime>("StartDate")
                         .HasColumnType("timestamp with time zone");
 
-                    b.HasKey("Id");
+                    b.HasKey("Filename");
 
                     b.ToTable("Results", (string)null);
                 });
